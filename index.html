@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NMG Safety Induction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Noto+Nastaliq+Urdu:wght@500;700&family=Inter:wght@500;600;700&display=swap">
+<style>
+/* VOICE: calm, official site-entry station — a worker scans, taps his language, watches.
+   IDEA: the induction board at the site gate: NMG brand strip, three language "doors".
+   PICTURE: the three video doors themselves, each with its own first frame as a poster.
+   COLOUR and TYPE: NMG deep blue field, NMG green accent, white cards; Cairo / Nastaliq / Inter.
+   LAYOUT: brand bar, one-line instruction, three stacked doors on phones, row of three on desktop; player opens in place. */
+:root{color-scheme:light dark;--blue:#2c3f9a;--deep:light-dark(#1b2a6b,#0c1336);--bg:light-dark(#eef1f8,#0a0f26);--card:light-dark(#ffffff,#141c44);--ink:light-dark(#141a33,#eef1fb);--muted:light-dark(#56607e,#a8b1d3);--green:#8cc63f;--line:light-dark(#d9deec,#26306a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Cairo,system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:Cairo,system-ui,sans-serif;direction:rtl}
+.ur{font-family:"Noto Nastaliq Urdu",Cairo,serif;direction:rtl;line-height:2.1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:linear-gradient(135deg,var(--deep),var(--blue));color:#fff;padding:22px max(5vw,16px) 70px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+.brand{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto}
+.brand img{width:62px;height:69px;object-fit:contain;background:#fff;border-radius:12px;padding:5px;flex:none;box-shadow:0 6px 18px #0004}
+.brand b{display:block;font-size:17px;letter-spacing:.2px}
+.brand span{font-size:13.5px;opacity:.85}
+.hero{max-width:1180px;margin:26px auto 0;position:relative;z-index:1}
+.hero h1{margin:0;font-size:clamp(30px,6vw,48px);line-height:1.08;font-weight:700;text-wrap:balance}
+.titles{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px;font-size:20px;opacity:.95}
+.titles .ur{font-size:19px}
+.step{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:18px;background:#ffffff1f;border:1px solid #ffffff33;border-radius:999px;padding:7px 16px;font-size:15px}
+.step .ur{line-height:1.6}
+.step i{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #8cc63f40}
+</style>
+<header class="top">
+  <div class="brand">
+    <img src="media/nmg-logo.png" alt="NMG Healthcare • Workspace Solutions">
+    <div><b>Saudi NMG · HSSE Department</b><span>Site Safety Induction · <span class="ar">توعية السلامة للموقع</span></span></div>
+  </div>
+  <div class="hero">
+    <h1>Safety Induction</h1>
+    <div class="titles"><span class="ar">محاضرة السلامة الأولية</span><span class="ur">سیفٹی انڈکشن</span></div>
+    <div class="step"><i></i><span>Choose your language</span><span class="ar">اختر لغتك</span><span class="ur">اپنی زبان منتخب کریں</span></div>
+  </div>
+</header>
+
+<style>
+main{max-width:1180px;margin:-34px auto 0;padding:0 max(5vw,16px) 40px;position:relative;z-index:2}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.doors{grid-template-columns:1fr}}
+.door{display:grid;grid-template-columns:minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #0b14401f;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s;cursor:pointer;text-align:start;padding:0;font:inherit}
+.door:hover{transform:translateY(-3px);box-shadow:0 16px 36px #0b144033}
+.door:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.door[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 3px var(--green),0 16px 36px #0b144033}
+.thumb{position:relative;aspect-ratio:16/9;background:#0c1336}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;inset:auto 14px 14px auto;width:58px;height:58px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 6px 16px #0006}
+.play svg{width:24px;height:24px;margin-left:4px}
+.len{position:absolute;left:12px;bottom:14px;background:#000a;color:#fff;font-size:13px;font-weight:600;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.info{padding:16px 18px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.info .name{font-size:24px;font-weight:800;line-height:1.2}
+.info .sub{font-size:14px;color:var(--muted)}
+.tag{flex:none;font:700 13px Inter,sans-serif;color:var(--blue);background:light-dark(#e8ecfa,#1f2a63);border-radius:8px;padding:6px 10px}
+:root[data-theme=dark] .tag{color:#c9d3ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#c9d3ff}}
+</style>
+<main>
+  <section class="doors" id="doors" aria-label="Induction videos"></section>
+
+<style>
+.stage{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #0b14401f}
+.stage[hidden]{display:none}
+.stage video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 18px}
+.bar .now{font-weight:700;font-size:18px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:600 15px Inter,Cairo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+</style>
+  <section class="stage" id="stage" hidden aria-live="polite">
+    <video id="vid" controls playsinline preload="metadata"></video>
+    <div class="bar">
+      <div class="now" id="now"></div>
+      <div class="btns">
+        <button class="btn" id="full" type="button">⛶ Full screen</button>
+        <button class="btn primary" id="back" type="button">↑ Languages</button>
+      </div>
+    </div>
+  </section>
+
+<style>
+.rules{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.rules{grid-template-columns:1fr}}
+.rule{border-inline-start:4px solid var(--green);padding:6px 14px;color:var(--muted);font-size:15px}
+.rule b{color:var(--ink);display:block;font-size:16px}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:13.5px}
+</style>
+  <section class="rules">
+    <div class="rule"><b>Watch the full video before starting work.</b>Then sign the induction register with your supervisor.</div>
+    <div class="rule ar"><b>شاهد الفيديو كاملًا قبل بدء العمل.</b>ثم وقّع في سجل التوعية مع المشرف.</div>
+    <div class="rule ur"><b>کام شروع کرنے سے پہلے پوری ویڈیو دیکھیں۔</b>پھر سپروائزر کے ساتھ انڈکشن رجسٹر پر دستخط کریں۔</div>
+  </section>
+  <footer><span>Saudi NMG · HSSE Department</span><span class="ar">السلامة أولًا — هدفنا أن يعود الجميع إلى بيوتهم سالمين</span></footer>
+</main>
+
+<script>
+{
+const V=[
+ {id:'ar',name:'العربية',cls:'ar',sub:'محاضرة السلامة الأولية',tag:'AR',len:'8:44',now:'العربية — محاضرة السلامة الأولية'},
+ {id:'en',name:'English',cls:'',sub:'Safety Induction',tag:'EN',len:'9:00',now:'English — Safety Induction'},
+ {id:'ur',name:'اردو',cls:'ur',sub:'سیفٹی انڈکشن',tag:'UR',len:'9:40',now:'اردو — سیفٹی انڈکشن'}
+];
+const doors=document.getElementById('doors'),stage=document.getElementById('stage'),vid=document.getElementById('vid'),now=document.getElementById('now');
+const playIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="#0c1336"/></svg>';
+doors.innerHTML=V.map(v=>`<button class="door" type="button" data-id="${v.id}" aria-pressed="false" aria-label="${v.now}">
+  <div class="thumb"><img src="media/poster-${v.id}.jpg" alt="" loading="lazy"><span class="len">${v.len}</span><span class="play">${playIcon}</span></div>
+  <div class="info"><div class="${v.cls}"><div class="name">${v.name}</div><div class="sub">${v.sub}</div></div><span class="tag">${v.tag}</span></div>
+</button>`).join('');
+function open(id,autoplay){
+  const v=V.find(x=>x.id===id);if(!v)return;
+  for(const d of doors.children)d.setAttribute('aria-pressed',d.dataset.id===id);
+  if(vid.dataset.id!==id){vid.src=`media/induction-${id}.mp4`;vid.poster=`media/poster-${id}.jpg`;vid.dataset.id=id;}
+  now.textContent=v.now;now.className='now '+v.cls;
+  stage.hidden=false;
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+  stage.scrollIntoView({behavior:'smooth',block:'start'});
+  if(autoplay){const p=vid.play();if(p&&p.catch)p.catch(()=>{});}
+}
+doors.addEventListener('click',e=>{const d=e.target.closest('.door');if(d)open(d.dataset.id,true);});
+document.getElementById('back').addEventListener('click',()=>{vid.pause();doors.scrollIntoView({behavior:'smooth',block:'start'});});
+document.getElementById('full').addEventListener('click',()=>{
+  try{if(vid.requestFullscreen)vid.requestFullscreen().catch(()=>{});else if(vid.webkitEnterFullscreen)vid.webkitEnterFullscreen();}catch(e){}
+});
+const fromHash=()=>{const h=location.hash.slice(1);if(V.some(v=>v.id===h))open(h,false);};
+window.addEventListener('hashchange',fromHash);fromHash();
+}
+</script>
+</body>
+</html>
