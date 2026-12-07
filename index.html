@@ -45,100 +45,85 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Cairo,s
   <div class="hero">
     <h1>Safety Induction</h1>
     <div class="titles"><span class="ar">محاضرة السلامة الأولية</span><span class="ur">سیفٹی انڈکشن</span></div>
-    <div class="step"><i></i><span>Choose your language</span><span class="ar">اختر لغتك</span><span class="ur">اپنی زبان منتخب کریں</span></div>
   </div>
 </header>
 
 <style>
-main{max-width:1180px;margin:-34px auto 0;padding:0 max(5vw,16px) 40px;position:relative;z-index:2}
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-@media(max-width:860px){.doors{grid-template-columns:1fr}}
-.door{display:grid;grid-template-columns:minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #0b14401f;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s;cursor:pointer;text-align:start;padding:0;font:inherit}
-.door:hover{transform:translateY(-3px);box-shadow:0 16px 36px #0b144033}
-.door:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.door[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 3px var(--green),0 16px 36px #0b144033}
-.thumb{position:relative;aspect-ratio:16/9;background:#0c1336}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.play{position:absolute;inset:auto 14px 14px auto;width:58px;height:58px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 6px 16px #0006}
-.play svg{width:24px;height:24px;margin-left:4px}
-.len{position:absolute;left:12px;bottom:14px;background:#000a;color:#fff;font-size:13px;font-weight:600;padding:3px 9px;border-radius:6px;white-space:nowrap}
-.info{padding:16px 18px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.info .name{font-size:24px;font-weight:800;line-height:1.2}
-.info .sub{font-size:14px;color:var(--muted)}
-.tag{flex:none;font:700 13px Inter,sans-serif;color:var(--blue);background:light-dark(#e8ecfa,#1f2a63);border-radius:8px;padding:6px 10px}
-:root[data-theme=dark] .tag{color:#c9d3ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#c9d3ff}}
-</style>
-<main>
-  <section class="doors" id="doors" aria-label="Induction videos"></section>
-
-<style>
-.stage{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #0b14401f}
-.stage[hidden]{display:none}
+main{max-width:860px;margin:-34px auto 0;padding:0 max(5vw,16px) 40px;position:relative;z-index:2}
+.picker{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px #0b14401f;padding:18px}
+.picker label{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-weight:700;font-size:16px;margin-bottom:10px}
+.picker label .ur{font-size:15px;line-height:1.8}
+.sel{position:relative}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;min-height:58px;border-radius:12px;border:2px solid var(--blue);background:light-dark(#f6f8fd,#0f1638);color:var(--ink);font:700 19px Cairo,Inter,sans-serif;padding:0 52px 0 16px;cursor:pointer}
+.sel select:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.sel::after{content:"";position:absolute;right:20px;top:50%;width:12px;height:12px;border-right:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+:root[data-theme=dark] .sel::after{border-color:#c9d3ff}
+.stage{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #0b14401f}
+.stage[hidden],.empty[hidden]{display:none}
 .stage video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 18px}
-.bar .now{font-weight:700;font-size:18px}
-.btns{display:flex;gap:8px;flex-wrap:wrap}
-.btn{font:600 15px Inter,Cairo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.now{font-weight:800;font-size:19px}.now small{display:block;font-weight:600;font-size:14px;color:var(--muted)}
+.btn{font:600 15px Inter,Cairo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
 .btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.rule{margin:0 18px 18px;border-inline-start:4px solid var(--green);padding:6px 14px;color:var(--muted);font-size:15px}
+.rule b{color:var(--ink);display:block;font-size:16px}
+.empty{margin-top:18px;border:2px dashed var(--line);border-radius:18px;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;color:var(--muted);padding:20px}
+.empty svg{width:64px;height:64px;margin:0 auto 10px;display:block}
+.empty .ur{line-height:2}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:13.5px}
 </style>
+<main>
+  <section class="picker">
+    <label for="lang"><span>Choose your language</span><span class="ar">اختر لغتك</span><span class="ur">اپنی زبان منتخب کریں</span></label>
+    <div class="sel">
+      <select id="lang">
+        <option value="" selected disabled>اختر لغتك / Language</option>
+        <option value="ar">العربية — محاضرة السلامة الأولية</option>
+        <option value="en">English — Safety Induction</option>
+        <option value="ur">اردو — سیفٹی انڈکشن</option>
+      </select>
+    </div>
+  </section>
+
+  <div class="empty" id="empty">
+    <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#8cc63f"/><path d="M26 20l18 12-18 12z" fill="#fff"/></svg>
+    <div>Select a language above to play the video</div><div class="ar">اختر اللغة من القائمة لتشغيل الفيديو</div><div class="ur">ویڈیو چلانے کے لیے اوپر زبان منتخب کریں</div></div>
+  </div>
+
   <section class="stage" id="stage" hidden aria-live="polite">
     <video id="vid" controls playsinline preload="metadata"></video>
     <div class="bar">
       <div class="now" id="now"></div>
-      <div class="btns">
-        <button class="btn" id="full" type="button">⛶ Full screen</button>
-        <button class="btn primary" id="back" type="button">↑ Languages</button>
-      </div>
+      <button class="btn" id="full" type="button">⛶ Full screen</button>
     </div>
+    <div class="rule" id="rule"></div>
   </section>
 
-<style>
-.rules{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:860px){.rules{grid-template-columns:1fr}}
-.rule{border-inline-start:4px solid var(--green);padding:6px 14px;color:var(--muted);font-size:15px}
-.rule b{color:var(--ink);display:block;font-size:16px}
-footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:13.5px}
-</style>
-  <section class="rules">
-    <div class="rule"><b>Watch the full video before starting work.</b>Then sign the induction register with your supervisor.</div>
-    <div class="rule ar"><b>شاهد الفيديو كاملًا قبل بدء العمل.</b>ثم وقّع في سجل التوعية مع المشرف.</div>
-    <div class="rule ur"><b>کام شروع کرنے سے پہلے پوری ویڈیو دیکھیں۔</b>پھر سپروائزر کے ساتھ انڈکشن رجسٹر پر دستخط کریں۔</div>
-  </section>
   <footer><span>Saudi NMG · HSSE Department</span><span class="ar">السلامة أولًا — هدفنا أن يعود الجميع إلى بيوتهم سالمين</span></footer>
 </main>
 
 <script>
 {
-const V=[
- {id:'ar',name:'العربية',cls:'ar',sub:'محاضرة السلامة الأولية',tag:'AR',len:'8:44',now:'العربية — محاضرة السلامة الأولية'},
- {id:'en',name:'English',cls:'',sub:'Safety Induction',tag:'EN',len:'9:00',now:'English — Safety Induction'},
- {id:'ur',name:'اردو',cls:'ur',sub:'سیفٹی انڈکشن',tag:'UR',len:'9:40',now:'اردو — سیفٹی انڈکشن'}
-];
-const doors=document.getElementById('doors'),stage=document.getElementById('stage'),vid=document.getElementById('vid'),now=document.getElementById('now');
-const playIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="#0c1336"/></svg>';
-doors.innerHTML=V.map(v=>`<button class="door" type="button" data-id="${v.id}" aria-pressed="false" aria-label="${v.now}">
-  <div class="thumb"><img src="media/poster-${v.id}.jpg" alt="" loading="lazy"><span class="len">${v.len}</span><span class="play">${playIcon}</span></div>
-  <div class="info"><div class="${v.cls}"><div class="name">${v.name}</div><div class="sub">${v.sub}</div></div><span class="tag">${v.tag}</span></div>
-</button>`).join('');
-function open(id,autoplay){
-  const v=V.find(x=>x.id===id);if(!v)return;
-  for(const d of doors.children)d.setAttribute('aria-pressed',d.dataset.id===id);
-  if(vid.dataset.id!==id){vid.src=`media/induction-${id}.mp4`;vid.poster=`media/poster-${id}.jpg`;vid.dataset.id=id;}
-  now.textContent=v.now;now.className='now '+v.cls;
-  stage.hidden=false;
+const V={
+ ar:{cls:'ar',title:'العربية — محاضرة السلامة الأولية',len:'المدة 8:44',rule:'<b>شاهد الفيديو كاملًا قبل بدء العمل.</b>ثم وقّع في سجل التوعية مع المشرف.'},
+ en:{cls:'',title:'English — Safety Induction',len:'Duration 9:00',rule:'<b>Watch the full video before starting work.</b>Then sign the induction register with your supervisor.'},
+ ur:{cls:'ur',title:'اردو — سیفٹی انڈکشن',len:'دورانیہ 9:40',rule:'<b>کام شروع کرنے سے پہلے پوری ویڈیو دیکھیں۔</b>پھر سپروائزر کے ساتھ انڈکشن رجسٹر پر دستخط کریں۔'}
+};
+const sel=document.getElementById('lang'),stage=document.getElementById('stage'),empty=document.getElementById('empty'),vid=document.getElementById('vid'),now=document.getElementById('now'),rule=document.getElementById('rule');
+function show(id,autoplay){
+  const v=V[id];if(!v)return;
+  sel.value=id;
+  if(vid.dataset.id!==id){vid.pause();vid.src='media/induction-'+id+'.mp4';vid.poster='media/poster-'+id+'.jpg';vid.dataset.id=id;}
+  now.innerHTML=v.title+'<small>'+v.len+'</small>';now.className='now '+v.cls;
+  rule.innerHTML=v.rule;rule.className='rule '+v.cls;
+  empty.hidden=true;stage.hidden=false;
   if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
-  stage.scrollIntoView({behavior:'smooth',block:'start'});
   if(autoplay){const p=vid.play();if(p&&p.catch)p.catch(()=>{});}
 }
-doors.addEventListener('click',e=>{const d=e.target.closest('.door');if(d)open(d.dataset.id,true);});
-document.getElementById('back').addEventListener('click',()=>{vid.pause();doors.scrollIntoView({behavior:'smooth',block:'start'});});
-document.getElementById('full').addEventListener('click',()=>{
-  try{if(vid.requestFullscreen)vid.requestFullscreen().catch(()=>{});else if(vid.webkitEnterFullscreen)vid.webkitEnterFullscreen();}catch(e){}
-});
-const fromHash=()=>{const h=location.hash.slice(1);if(V.some(v=>v.id===h))open(h,false);};
-window.addEventListener('hashchange',fromHash);fromHash();
+sel.addEventListener('change',()=>show(sel.value,true));
+document.getElementById('full').addEventListener('click',()=>{try{if(vid.requestFullscreen)vid.requestFullscreen().catch(()=>{});else if(vid.webkitEnterFullscreen)vid.webkitEnterFullscreen();}catch(e){}});
+const h=location.hash.slice(1);if(V[h])show(h,false);
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(V[k])show(k,false);});
 }
 </script>
 </body>
