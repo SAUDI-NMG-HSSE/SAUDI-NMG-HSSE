@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NMG Fire Safety</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Noto+Nastaliq+Urdu:wght@500;700&family=Inter:wght@500;600;700&display=swap">
+<style>
+/* VOICE: calm, official site-entry station — a worker scans, taps his language, watches.
+   IDEA: the induction board at the site gate: NMG brand strip, three language "doors".
+   PICTURE: the three video doors themselves, each with its own first frame as a poster.
+   COLOUR and TYPE: NMG deep blue field, NMG green accent, white cards; Cairo / Nastaliq / Inter.
+   LAYOUT: brand bar, one-line instruction, three stacked doors on phones, row of three on desktop; player opens in place. */
+:root{color-scheme:light dark;--blue:#2c3f9a;--deep:light-dark(#1b2a6b,#0c1336);--bg:light-dark(#eef1f8,#0a0f26);--card:light-dark(#ffffff,#141c44);--ink:light-dark(#141a33,#eef1fb);--muted:light-dark(#56607e,#a8b1d3);--green:#8cc63f;--line:light-dark(#d9deec,#26306a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Cairo,system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:Cairo,system-ui,sans-serif;direction:rtl}
+.ur{font-family:"Noto Nastaliq Urdu",Cairo,serif;direction:rtl;line-height:2.1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:linear-gradient(135deg,var(--deep),var(--blue));color:#fff;padding:22px max(5vw,16px) 70px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+.brand{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto}
+.brand img{width:62px;height:69px;object-fit:contain;background:#fff;border-radius:12px;padding:5px;flex:none;box-shadow:0 6px 18px #0004}
+.brand b{display:block;font-size:17px;letter-spacing:.2px}
+.brand span{font-size:13.5px;opacity:.85}
+.hero{max-width:1180px;margin:26px auto 0;position:relative;z-index:1}
+.hero h1{margin:0;font-size:clamp(30px,6vw,48px);line-height:1.08;font-weight:700;text-wrap:balance}
+.titles{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px;font-size:20px;opacity:.95}
+.titles .ur{font-size:19px}
+.step{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:18px;background:#ffffff1f;border:1px solid #ffffff33;border-radius:999px;padding:7px 16px;font-size:15px}
+.step .ur{line-height:1.6}
+.step i{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #8cc63f40}
+</style>
+<header class="top">
+  <div class="brand">
+    <img src="../media/nmg-logo.png" alt="Saudi NMG Healthcare • Workspace • Hospitality Solutions">
+    <div><b>Saudi NMG · HSSE Department</b><span>Fire Safety Awareness</span></div>
+  </div>
+  <div class="hero">
+    <h1>Fire Safety</h1>
+    <div class="titles"><span class="ar">السلامة من الحريق</span><span class="ur">آگ سے حفاظت</span></div>
+  </div>
+</header>
+
+<style>
+main{max-width:860px;margin:-34px auto 0;padding:0 max(5vw,16px) 40px;position:relative;z-index:2}
+.picker{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px #0b14401f;padding:18px}
+.picker label{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-weight:700;font-size:16px;margin-bottom:10px}
+.picker label .ur{font-size:15px;line-height:1.8}
+.sel{position:relative}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;min-height:58px;border-radius:12px;border:2px solid var(--blue);background:light-dark(#f6f8fd,#0f1638);color:var(--ink);font:700 19px Cairo,Inter,sans-serif;padding:0 52px 0 16px;cursor:pointer}
+.sel select:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.sel::after{content:"";position:absolute;right:20px;top:50%;width:12px;height:12px;border-right:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+:root[data-theme=dark] .sel::after{border-color:#c9d3ff}
+.stage{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #0b14401f}
+.stage[hidden],.empty[hidden]{display:none}
+.stage video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 18px}
+.now{font-weight:800;font-size:19px}.now small{display:block;font-weight:600;font-size:14px;color:var(--muted)}
+.btn{font:600 15px Inter,Cairo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.rule{margin:0 18px 18px;border-inline-start:4px solid var(--green);padding:6px 14px;color:var(--muted);font-size:15px}
+.rule b{color:var(--ink);display:block;font-size:16px}
+.empty{margin-top:18px;border:2px dashed var(--line);border-radius:18px;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;color:var(--muted);padding:20px}
+.empty svg{width:64px;height:64px;margin:0 auto 10px;display:block}
+.empty .ur{line-height:2}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:13.5px}
+</style>
+<main>
+  <section class="picker">
+    <label for="lang"><span>Choose your language</span><span class="ar">اختر لغتك</span><span class="ur">اپنی زبان منتخب کریں</span></label>
+    <div class="sel">
+      <select id="lang">
+        <option value="" selected disabled>اختر لغتك / Language</option>
+        <option value="ar">العربية — السلامة من الحريق</option>
+        <option value="en">English — Fire Safety</option>
+        <option value="ur">اردو — آگ سے حفاظت</option>
+      </select>
+    </div>
+  </section>
+
+  <div class="empty" id="empty">
+    <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#8cc63f"/><path d="M26 20l18 12-18 12z" fill="#fff"/></svg>
+    <div>Select a language above to play the video</div><div class="ar">اختر اللغة من القائمة لتشغيل الفيديو</div><div class="ur">ویڈیو چلانے کے لیے اوپر زبان منتخب کریں</div></div>
+  </div>
+
+  <section class="stage" id="stage" hidden aria-live="polite">
+    <video id="vid" controls playsinline preload="metadata"></video>
+    <div class="bar">
+      <div class="now" id="now"></div>
+      <button class="btn" id="full" type="button">⛶ Full screen</button>
+    </div>
+    <div class="rule" id="rule"></div>
+  </section>
+
+  <footer><span>Saudi NMG · HSSE Department</span><span class="ar">السلامة أولًا — هدفنا أن يعود الجميع إلى بيوتهم سالمين</span></footer>
+</main>
+
+<script>
+{
+const V={
+ ar:{cls:'ar',title:'العربية — السلامة من الحريق',len:'المدة 4:55',rule:'<b>شاهد الفيديو كاملًا.</b>اعرف مكان أقرب طفاية ومخرج طوارئ ونقطة تجمع في موقعك.'},
+ en:{cls:'',title:'English — Fire Safety',len:'Duration 4:20',rule:'<b>Watch the full video.</b>Know where the nearest extinguisher, emergency exit and assembly point are on your site.'},
+ ur:{cls:'ur',title:'اردو — آگ سے حفاظت',len:'دورانیہ 5:01',rule:'<b>پوری ویڈیو دیکھیں۔</b>اپنی سائٹ پر قریبی آگ بجھانے والا آلہ، ایمرجنسی راستہ اور اسمبلی پوائنٹ معلوم کریں۔'}
+};
+const sel=document.getElementById('lang'),stage=document.getElementById('stage'),empty=document.getElementById('empty'),vid=document.getElementById('vid'),now=document.getElementById('now'),rule=document.getElementById('rule');
+function show(id,autoplay){
+  const v=V[id];if(!v)return;
+  sel.value=id;
+  if(vid.dataset.id!==id){vid.pause();vid.src='media/fire-'+id+'.mp4';vid.poster='media/poster-'+id+'.jpg';vid.dataset.id=id;}
+  now.innerHTML=v.title+'<small>'+v.len+'</small>';now.className='now '+v.cls;
+  rule.innerHTML=v.rule;rule.className='rule '+v.cls;
+  empty.hidden=true;stage.hidden=false;
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+  if(autoplay){const p=vid.play();if(p&&p.catch)p.catch(()=>{});}
+}
+sel.addEventListener('change',()=>show(sel.value,true));
+document.getElementById('full').addEventListener('click',()=>{try{if(vid.requestFullscreen)vid.requestFullscreen().catch(()=>{});else if(vid.webkitEnterFullscreen)vid.webkitEnterFullscreen();}catch(e){}});
+const h=location.hash.slice(1);if(V[h])show(h,false);
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(V[k])show(k,false);});
+}
+</script>
+</body>
+</html>
