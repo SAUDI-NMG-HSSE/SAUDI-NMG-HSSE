@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>NMG Training Certificate</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#eef1f8;color:#141a33;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:16px}
+main{max-width:520px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 28px #1b2a6b26}
+header{background:#1b2a6b;color:#fff;border-bottom:4px solid #b8952e;padding:18px;display:flex;gap:14px;align-items:center}
+header img{height:62px;background:#fff;border-radius:8px;padding:4px}
+h1{margin:0;font-size:21px;line-height:1.25}
+header p{margin:2px 0 0;font-size:14px;color:#d9deee}
+.who{padding:20px 18px 6px;text-align:center}
+.who span{color:#56607e;font-size:14px}
+.who h2{margin:2px 0 0;font-size:26px;line-height:1.3;overflow-wrap:anywhere}
+dl{margin:0;padding:8px 18px 16px}
+dl div{display:grid;grid-template-columns:140px 1fr;gap:10px;padding:11px 0;border-top:1px solid #e3e7f1}
+dt{color:#56607e;font-size:14px}dt small{display:block;font-size:13px}
+dd{margin:0;font-weight:650;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:start}
+footer{background:#f6f7fb;color:#56607e;font-size:13px;padding:14px 18px;margin:0}
+footer p{margin:0 0 4px}
+#none{padding:26px 18px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<header><img src="../media/nmg-logo.png" alt="Saudi NMG"><div><h1>Certificate of Attendance</h1><p>Saudi NMG – HSSE Department · شهادة حضور تدريب</p></div></header>
+<div id="ok" hidden>
+<div class="who"><span>Name · الاسم</span><h2 id="name" dir="auto"></h2></div>
+<dl id="d"></dl>
+</div>
+<div id="none">Scan the QR code on the certificate to see its details.<br>امسح الباركود الموجود على الشهادة لعرض بياناتها.</div>
+<footer><p>These details are read from the QR code. To confirm a certificate, check its number with the NMG HSSE Department.</p><p dir="rtl">البيانات دي مقروءة من الباركود. للتأكد من الشهادة، راجع رقمها مع إدارة السلامة في NMG.</p></footer>
+</main>
+<script>
+function show(){
+ var h=location.hash.slice(1),f=null;
+ try{
+  if(h[0]==='a')f=decodeURIComponent(h.slice(1).replace(/\+/g,' ')).split('|');
+  else if(h[0]==='b'){var s=atob(h.slice(1).replace(/-/g,'+').replace(/_/g,'/'));f=new TextDecoder().decode(Uint8Array.from(s,function(c){return c.charCodeAt(0)})).split('|')}
+ }catch(e){f=null}
+ var ok=!!(f&&f.length>=9&&f[1]);
+ document.getElementById('ok').hidden=!ok;document.getElementById('none').hidden=ok;
+ if(!ok)return;
+ var day=function(v){return /^\d{6}$/.test(v)?v.slice(4)+' / '+v.slice(2,4)+' / 20'+v.slice(0,2):''};
+ document.getElementById('name').textContent=f[1];
+ var rows=[['Certificate No.','رقم الشهادة',f[0]],['ID No.','رقم الهوية',f[2]?'•••••• '+f[2]:''],['Position','الوظيفة',f[3]],['Company','الشركة',f[4]],['Training','التدريب',f[5]],['Date','التاريخ',day(f[6])],['Duration','المدة',f[7]],['Trainer','المدرب',f[8]],['Project','المشروع',f[9]||'AKDITAL Hospital Jeddah']];
+ var d=document.getElementById('d');d.textContent='';
+ rows.forEach(function(r){if(!r[2])return;var x=document.createElement('div'),t=document.createElement('dt'),a=document.createElement('small'),v=document.createElement('dd');t.textContent=r[0];a.textContent=r[1];t.appendChild(a);v.textContent=r[2];x.appendChild(t);x.appendChild(v);d.appendChild(x)});
+}
+show();addEventListener('hashchange',show);
+</script>
+</body>
+</html>
